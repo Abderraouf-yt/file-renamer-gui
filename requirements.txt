@@ -1,0 +1,6 @@
+ttkbootstrap
+tkinterdnd2
+# Dev Dependencies
+pytest
+ruff
+pyinstaller

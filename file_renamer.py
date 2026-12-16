@@ -1,8 +1,9 @@
 import os
 import tkinter as tk
 from tkinter import filedialog, messagebox
-from tkinterdnd2 import TkinterDnD, DND_FILES
+
 import ttkbootstrap as tb
+from tkinterdnd2 import DND_FILES, TkinterDnD
 
 
 def rename_files(folder_path, prefix="", suffix="", replace_spaces=True, dry_run=False):
@@ -68,7 +69,9 @@ class FileRenamerApp:
 
         self.folder_entry = tb.Entry(input_container, textvariable=self.folder_path, width=50)
         self.folder_entry.pack(side=tk.LEFT, padx=5)
-        tb.Button(input_container, text="Browse", bootstyle="info", command=self.browse_folder).pack(side=tk.LEFT)
+        tb.Button(
+            input_container, text="Browse", bootstyle="info", command=self.browse_folder
+        ).pack(side=tk.LEFT)
 
         # Options Frame
         options_frame = tb.Frame(self.root)
@@ -76,11 +79,15 @@ class FileRenamerApp:
 
         # Prefix
         tb.Label(options_frame, text="Prefix:").grid(row=0, column=0, padx=5, sticky="e")
-        tb.Entry(options_frame, textvariable=self.prefix, width=30).grid(row=0, column=1, padx=5, pady=2)
+        tb.Entry(options_frame, textvariable=self.prefix, width=30).grid(
+            row=0, column=1, padx=5, pady=2
+        )
 
         # Suffix
         tb.Label(options_frame, text="Suffix:").grid(row=1, column=0, padx=5, sticky="e")
-        tb.Entry(options_frame, textvariable=self.suffix, width=30).grid(row=1, column=1, padx=5, pady=2)
+        tb.Entry(options_frame, textvariable=self.suffix, width=30).grid(
+            row=1, column=1, padx=5, pady=2
+        )
 
         # Checkbox
         tb.Checkbutton(self.root, text="Replace spaces with underscores",
@@ -89,8 +96,12 @@ class FileRenamerApp:
         # Action Buttons
         btn_frame = tb.Frame(self.root)
         btn_frame.pack(pady=5)
-        tb.Button(btn_frame, text="Preview", bootstyle="primary", command=self.preview).pack(side=tk.LEFT, padx=10)
-        tb.Button(btn_frame, text="Apply Changes", bootstyle="success", command=self.apply).pack(side=tk.LEFT, padx=10)
+        tb.Button(
+            btn_frame, text="Preview", bootstyle="primary", command=self.preview
+        ).pack(side=tk.LEFT, padx=10)
+        tb.Button(
+            btn_frame, text="Apply Changes", bootstyle="success", command=self.apply
+        ).pack(side=tk.LEFT, padx=10)
 
         # Preview Area
         self.preview_box = tk.Text(self.root, height=10, width=70, bg="#2b2b2b", fg="#dcdcdc", 
@@ -156,7 +167,10 @@ class FileRenamerApp:
             messagebox.showinfo("Info", "No files to rename.")
             return
 
-        confirm = messagebox.askyesno("Confirm Rename", f"Are you sure you want to rename {len(files_to_rename)} files?")
+        confirm = messagebox.askyesno(
+            "Confirm Rename",
+            f"Are you sure you want to rename {len(files_to_rename)} files?",
+        )
         if confirm:
             files = rename_files(folder, self.prefix.get(), self.suffix.get(),
                                  self.replace_spaces.get(), dry_run=False)

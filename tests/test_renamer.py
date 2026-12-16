@@ -1,8 +1,11 @@
 import os
 import shutil
 import tempfile
+
 import pytest
+
 from file_renamer import rename_files
+
 
 @pytest.fixture
 def temp_test_dir():

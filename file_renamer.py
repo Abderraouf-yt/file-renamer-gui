@@ -14,7 +14,7 @@ def rename_files(folder_path, prefix="", suffix="", replace_spaces=True, dry_run
         if not os.path.exists(folder_path):
              return []
              
-        for filename in os.listdir(folder_path):
+        for filename in sorted(os.listdir(folder_path)):
             old_path = os.path.join(folder_path, filename)
             if os.path.isdir(old_path):
                 continue
